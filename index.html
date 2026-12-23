@@ -108,7 +108,8 @@
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition"
-   }
+   },
+   "sameAs": "https://www.amazon.com/dp/B0HRYHWPF7"
   },
   {
    "@type": "Book",
@@ -157,6 +158,15 @@
    "inLanguage": "es",
    "image": "https://cuentosalaorden.com/img/libro-diccionario.jpg",
    "sameAs": "https://payhip.com/b/fzVgp"
+  },
+  {
+   "@type": "Book",
+   "name": "La gatita Rubia y el monito perdido",
+   "author": {
+    "@id": "https://cuentosalaorden.com/#autora"
+   },
+   "inLanguage": "es",
+   "sameAs": "https://www.amazon.com/dp/B0HVW9YN9V"
   }
  ]
 }
@@ -258,6 +268,10 @@
   /* libros */
   .libros{background:var(--paper)}
   .estante{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 34px}
+  .estante.cuatro{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 26px}
+  .estante.croata{margin-top:56px}
+  .cuatro .lib .tapa{height:250px}
+  .lib .tapa img.chica{width:180px}
   .lib{display:flex;flex-direction:column;align-items:flex-start}
   .lib .tapa{width:100%;height:300px;display:flex;align-items:flex-end;margin-bottom:18px}
   .lib .tapa img{max-height:300px;width:auto;max-width:100%;border-radius:8px;box-shadow:0 18px 30px -18px rgba(74,50,34,.55)}
@@ -268,8 +282,8 @@
   .croata-ninos{margin-top:52px;background:var(--orange-2);border-radius:var(--r);padding:28px 30px}
   .croata-ninos h3{font-size:26px;color:var(--brown)} .croata-ninos p{margin:6px 0 10px}
   .croata-ninos ul{margin:0;padding-left:22px} .croata-ninos a{color:#a8480f;font-weight:700}
-  @media (max-width:860px){ .estante{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px} }
-  @media (max-width:560px){ .estante{grid-template-columns:minmax(0,1fr)} .lib .tapa{height:auto} }
+  @media (max-width:860px){ .estante,.estante.cuatro{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px} }
+  @media (max-width:560px){ .estante,.estante.cuatro{grid-template-columns:minmax(0,1fr)} .lib .tapa,.cuatro .lib .tapa{height:auto} }
 
   /* autora */
   .author .wrap{max-width:820px;text-align:center}
@@ -332,7 +346,8 @@
         <h1 style="font-size:clamp(32px,4.5vw,48px);color:var(--brown);margin:16px 0 10px">El puente de la amistad</h1>
         <p>¡Nina está atrapada al otro lado del río! ¿Podrán sus amigos del bosque traerla de vuelta? Un cuento lleno de ternura sobre la amistad y el trabajo en equipo.</p>
         <div class="btns">
-          <a class="btn primary" href="https://payhip.com/b/YCxOi" target="_blank" rel="noopener">Versión digital PDF · 5 USD</a>
+          <a class="btn primary" href="https://www.amazon.com/dp/B0HRYHWPF7" target="_blank" rel="noopener">Libro impreso en Amazon</a>
+          <a class="btn ghost" href="https://payhip.com/b/YCxOi" target="_blank" rel="noopener">Versión digital PDF · 5 USD</a>
         </div>
         <div class="facts">
           <span><b>Edad:</b> 4 a 7 años</span>
@@ -377,7 +392,8 @@
           <li>Actividades al final para repasar la historia y conversar en familia</li>
         </ul>
         <div class="btns">
-          <a class="btn primary" href="https://payhip.com/b/YCxOi" target="_blank" rel="noopener">Versión digital PDF · 5 USD</a>
+          <a class="btn primary" href="https://www.amazon.com/dp/B0HRYHWPF7" target="_blank" rel="noopener">Libro impreso en Amazon</a>
+          <a class="btn ghost" href="https://payhip.com/b/YCxOi" target="_blank" rel="noopener">Versión digital PDF · 5 USD</a>
         </div>
       </div>
     </div>
@@ -408,26 +424,37 @@
         <h2>Los libros de Lorianne Guić</h2>
         <p>Cuentos para leer en familia y libros para aprender croata.</p>
       </div>
-      <div class="estante">
+      <div class="estante cuatro">
         <article class="lib">
           <div class="tapa"><img src="img/portada.jpg" alt="Portada de El puente de la amistad, de Lorianne Guic" loading="lazy"></div>
           <p class="kicker">Los amigos del bosque</p>
           <h3>El puente de la amistad</h3>
           <p>Nina está atrapada al otro lado del río y sus amigos se unen para traerla de vuelta.</p>
-          <a class="btn ghost" href="https://payhip.com/b/YCxOi" target="_blank" rel="noopener">Ver el libro</a>
+          <a class="btn ghost" href="https://www.amazon.com/dp/B0HRYHWPF7" target="_blank" rel="noopener">Ver en Amazon</a>
         </article>
         <article class="lib">
           <div class="tapa"><img src="img/rubia-portada.jpg" alt="Portada de Rubia y el portal de los dinosaurios, de Lorianne Guic" loading="lazy"></div>
           <p class="kicker">Las aventuras de Rubia · Libro 1</p>
           <h3>Rubia y el portal de los dinosaurios</h3>
           <p>Una gatita curiosa cruza un portal secreto y llega a un mundo de volcanes y dinosaurios.</p>
+          <a class="btn ghost" href="https://www.amazon.com/author/lorianneguic" target="_blank" rel="noopener">Ver en Amazon</a>
         </article>
         <article class="lib">
           <div class="tapa"><img src="img/viaje-saturno.jpg" alt="Rubia y Lumi en los anillos de Saturno, del libro Rubia y el viaje a las estrellas" loading="lazy"></div>
           <p class="kicker">Las aventuras de Rubia · Libro 2</p>
           <h3>Rubia y el viaje a las estrellas</h3>
           <p>Rubia conoce a la estrellita Lumi y juntas recorren la Luna, el Sol y Saturno.</p>
+          <a class="btn ghost" href="https://www.amazon.com/author/lorianneguic" target="_blank" rel="noopener">Ver en Amazon</a>
         </article>
+        <article class="lib">
+          <div class="tapa"><img class="chica" src="img/rubia-monito.jpg" alt="Portada de La gatita Rubia y el monito perdido, de Lorianne Guic" loading="lazy"></div>
+          <p class="kicker">Las aventuras de Rubia</p>
+          <h3>La gatita Rubia y el monito perdido</h3>
+          <p>En plena selva, Rubia conoce a un monito que se ha perdido.</p>
+          <a class="btn ghost" href="https://www.amazon.com/dp/B0HVW9YN9V" target="_blank" rel="noopener">Ver en Amazon</a>
+        </article>
+      </div>
+      <div class="estante croata">
         <article class="lib">
           <div class="tapa"><img src="img/libro-aprende-croata.jpg" alt="Portada de Aprende Croata fácil, Capítulo 1, de Lorianne Guic" loading="lazy"></div>
           <p class="kicker">Para aprender croata</p>
