@@ -180,6 +180,19 @@
    "inLanguage": "es",
    "sameAs": "https://www.amazon.com/dp/B0HVW9YN9V",
    "image": "https://cuentosalaorden.com/img/rubia-monito.jpg"
+  },
+  {
+   "@type": "Book",
+   "name": "El artista misterioso del bosque",
+   "author": {
+    "@id": "https://croacialovers.com/#lory"
+   },
+   "inLanguage": "es",
+   "isPartOf": {
+    "@id": "https://cuentosalaorden.com/#los-amigos-del-bosque"
+   },
+   "image": "https://cuentosalaorden.com/img/artista-misterioso.jpg",
+   "sameAs": "https://www.amazon.com/dp/B0HTMKF1YD"
   }
  ]
 }
@@ -196,6 +209,7 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
+  section{scroll-margin-top:70px}
   body{margin:0;background:var(--cream);color:var(--ink);font-family:"Andika",system-ui,sans-serif;font-size:18px;line-height:1.6}
   img{max-width:100%;display:block}
   h1,h2,h3{font-family:"Fredoka",system-ui,sans-serif;line-height:1.15;margin:0}
@@ -210,7 +224,7 @@
   nav{display:flex;gap:22px;font-family:"Fredoka";font-weight:500;font-size:16px}
   nav a{text-decoration:none;color:var(--soft)}
   nav a:hover{color:var(--orange)}
-  @media (max-width:760px){ nav{display:none} }
+  @media (max-width:760px){ header.top .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:6px 16px} nav{flex-wrap:wrap;gap:4px 16px;font-size:16px} }
 
   /* portada */
   .hero{background:linear-gradient(180deg,var(--sky) 0%,var(--cream) 100%);padding:56px 0 40px;overflow:hidden}
@@ -281,9 +295,10 @@
   /* libros */
   .libros{background:var(--paper)}
   .estante{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 34px}
-  .estante.cuatro{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 26px}
-  .estante.croata{margin-top:56px}
-  .cuatro .lib .tapa{height:250px}
+  .libros .tit{font-size:clamp(30px,4vw,42px);color:var(--brown)}
+  .libros.divider{background:var(--green-2)}
+  .estante.n2{grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:44px 60px}
+  #personajes-rubia .friends{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   .lib{display:flex;flex-direction:column;align-items:flex-start}
   .lib .tapa{width:100%;height:300px;display:flex;align-items:flex-end;margin-bottom:18px}
   .lib .tapa img{max-height:300px;width:auto;max-width:100%;border-radius:8px;box-shadow:0 18px 30px -18px rgba(74,50,34,.55)}
@@ -294,8 +309,8 @@
   .croata-ninos{margin-top:52px;background:var(--orange-2);border-radius:var(--r);padding:28px 30px}
   .croata-ninos h3{font-size:26px;color:var(--brown)} .croata-ninos p{margin:6px 0 10px}
   .croata-ninos ul{margin:0;padding-left:22px} .croata-ninos a{color:#a8480f;font-weight:700}
-  @media (max-width:860px){ .estante,.estante.cuatro{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px} }
-  @media (max-width:560px){ .estante,.estante.cuatro{grid-template-columns:minmax(0,1fr)} .lib .tapa,.cuatro .lib .tapa{height:auto} }
+  @media (max-width:860px){ .estante,.estante.n2{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px} }
+  @media (max-width:560px){ .estante,.estante.n2{grid-template-columns:minmax(0,1fr)} .lib .tapa{height:auto} }
 
   /* autora */
   .author .wrap{max-width:820px;text-align:center}
@@ -321,9 +336,9 @@
   .bosque .cover img{transform:rotate(-2deg)}
   @media (max-width:860px){ .bosque .wrap{grid-template-columns:1fr} }
   .wide{border-radius:18px;box-shadow:0 20px 40px -24px rgba(74,50,34,.45)}
-  @font-face{font-family:"Kalam";src:url(fonts/kalam-400.woff2) format("woff2");font-weight:400;font-display:swap}
-  @font-face{font-family:"Kalam";src:url(fonts/kalam-700.woff2) format("woff2");font-weight:700;font-display:swap}
-  @font-face{font-family:"Fraunces";src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  @font-face{font-family:"Kalam";src:url(/fonts/kalam-400.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Kalam";src:url(/fonts/kalam-700.woff2) format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:"Fraunces";src:url(/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
   /* letra de la serie Rubia: Kalam (texto) y títulos al estilo Cooper */
   .rb, .rb p, .rb .lead, .rb .facts, .rb .friend p, .rb .head p{font-family:"Kalam",cursive}
   .rb h1, .rb h2, .rb h3{font-family:"Fraunces",Georgia,serif;font-weight:900;font-variation-settings:"SOFT" 100,"WONK" 0;letter-spacing:-.01em}
@@ -333,12 +348,12 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#inicio">Cuentos <span>a la orden</span></a>
+    <a class="logo" href="/">Cuentos <span>a la orden</span></a>
     <nav>
-      <a href="#rubia">Rubia</a>
-      <a href="#bosque">Los amigos del bosque</a>
-      <a href="#libros">Libros</a>
-      <a href="#autora">La autora</a>
+      <a href="/rubia/">Rubia</a>
+      <a href="/los-amigos-del-bosque/">Los amigos del bosque</a>
+      <a href="/#libros">Aprender croata</a>
+      <a href="/#autora">La autora</a>
       <a href="https://www.instagram.com/cuentosalaorden/" target="_blank" rel="noopener" style="color:var(--berry)">Instagram</a>
     </nav>
   </div>
@@ -346,7 +361,6 @@
 
 <main id="inicio">
 
-  <!-- RUBIA -->
   <div class="hero rubia rb" id="rubia">
     <div class="wrap">
       <div>
@@ -355,7 +369,7 @@
         <p class="lead">¡Una pequeña gatita, un portal secreto y una aventura entre dinosaurios! Rubia solo quería perseguir una mariposa… ¡pero terminó descubriendo un mundo prehistórico lleno de sorpresas!</p>
         <div class="btns">
           <a class="btn primary" href="https://www.amazon.com/dp/B0HS71RVBG" target="_blank" rel="noopener">Comprar en Amazon</a>
-          <a class="btn ghost" href="#libros">Ver todos los libros</a>
+          <a class="btn ghost" href="#libros-rubia">Ver los tres libros de Rubia</a>
         </div>
         <div class="facts">
           <span><b>Edad:</b> 4 a 7 años</span>
@@ -364,11 +378,43 @@
         </div>
       </div>
       <div class="cover">
-        <img src="img/rubia-portada.jpg" alt="Portada del libro Rubia y el portal de los dinosaurios">
+        <img src="/img/rubia-portada.jpg" alt="Portada del libro Rubia y el portal de los dinosaurios">
         <div class="sticker" style="color:var(--orange)">¡Nuevo! 🦕</div>
       </div>
     </div>
   </div>
+
+  <section id="libros-rubia" class="libros ">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="tit">Las aventuras de Rubia</h2>
+        <p>Los tres cuentos de la gatita más curiosa.</p>
+      </div>
+      <div class="estante n3">
+        <article class="lib">
+          <div class="tapa"><img src="/img/rubia-portada.jpg" alt="Portada de Rubia y el portal de los dinosaurios, de Lorianne Guic" loading="lazy"></div>
+          <p class="kicker">Las aventuras de Rubia · Libro 1</p>
+          <h3>Rubia y el portal de los dinosaurios</h3>
+          <p>Una gatita curiosa cruza un portal secreto y llega a un mundo de volcanes y dinosaurios.</p>
+          <a class="btn ghost" href="https://www.amazon.com/dp/B0HS71RVBG" target="_blank" rel="noopener">Ver en Amazon</a>
+        </article>
+        <article class="lib">
+          <div class="tapa"><img src="/img/rubia-estrellas.jpg" alt="Portada de Rubia y el viaje a las estrellas, de Lorianne Guic" loading="lazy"></div>
+          <p class="kicker">Las aventuras de Rubia · Libro 2</p>
+          <h3>Rubia y el viaje a las estrellas</h3>
+          <p>Rubia conoce a la estrellita Lumi y juntas recorren la Luna, el Sol y Saturno.</p>
+          <a class="btn ghost" href="https://www.amazon.com/dp/B0HSSM1BL4" target="_blank" rel="noopener">Ver en Amazon</a>
+        </article>
+        <article class="lib">
+          <div class="tapa"><img src="/img/rubia-monito.jpg" alt="Portada de La gatita Rubia y el monito perdido, de Lorianne Guic" loading="lazy"></div>
+          <p class="kicker">Las aventuras de Rubia</p>
+          <h3>La gatita Rubia y el monito perdido</h3>
+          <p>Una divertida aventura en la selva amazónica, donde Rubia conoce a un monito perdido.</p>
+          <a class="btn ghost" href="https://www.amazon.com/dp/B0HVW9YN9V" target="_blank" rel="noopener">Ver en Amazon</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section id="personajes-rubia" class="rb">
     <div class="wrap">
@@ -377,37 +423,40 @@
         <h2>Una gatita curiosa y sus amigos prehistóricos</h2>
       </div>
       <div class="friends">
-        <div class="friend"><img src="img/p-rubia.jpg" alt="Rubia, la gatita"><h3>Rubia</h3><p>la gatita curiosa</p></div>
-        <div class="friend"><img src="img/p-gatuna.jpg" alt="Mamá Gatuna"><h3>Mamá Gatuna</h3><p>la mamá cariñosa</p></div>
-        <div class="friend"><img src="img/p-tri.jpg" alt="Tri, la triceratops"><h3>Tri</h3><p>la triceratops amable</p></div>
-        <div class="friend"><img src="img/p-rayo.jpg" alt="Rayo, el velociraptor"><h3>Rayo</h3><p>el velociraptor veloz</p></div>
-        <div class="friend"><img src="img/p-nara.jpg" alt="Nara, la dinosauria"><h3>Nara</h3><p>la dinosauria sabia</p></div>
+        <div class="friend"><img src="/img/p-rubia.jpg" alt="Rubia, la gatita"><h3>Rubia</h3><p>la gatita curiosa</p></div>
+        <div class="friend"><img src="/img/p-gatuna.jpg" alt="Mamá Gatuna"><h3>Mamá Gatuna</h3><p>la mamá cariñosa</p></div>
+        <div class="friend"><img src="/img/p-tri.jpg" alt="Tri, la triceratops"><h3>Tri</h3><p>la triceratops amable</p></div>
+        <div class="friend"><img src="/img/p-rayo.jpg" alt="Rayo, el velociraptor"><h3>Rayo</h3><p>el velociraptor veloz</p></div>
+        <div class="friend"><img src="/img/p-nara.jpg" alt="Nara, la dinosauria"><h3>Nara</h3><p>la dinosauria sabia</p></div>
       </div>
     </div>
   </section>
 
-  <!-- LOS AMIGOS DEL BOSQUE -->
-  <section id="bosque" class="bosque divider">
+  <section id="bosque" class="libros divider">
     <div class="wrap">
-      <div class="cover">
-        <img src="img/portada.jpg" alt="Portada del libro El puente de la amistad">
+      <div class="head">
+        <h2 class="tit">Los amigos del bosque</h2>
+        <p>Cuentos sobre la amistad, la confianza y el trabajo en equipo.</p>
       </div>
-      <div class="story">
-        <span class="pill">Colección · Los amigos del bosque</span>
-        <h2 style="font-size:clamp(32px,4.5vw,48px);color:var(--brown);margin:16px 0 10px">El puente de la amistad</h2>
-        <p>¡Nina está atrapada al otro lado del río! ¿Podrán sus amigos del bosque traerla de vuelta? Un cuento lleno de ternura sobre la amistad y el trabajo en equipo.</p>
-        <div class="btns">
-          <a class="btn primary" href="https://www.amazon.com/dp/B0HRYHWPF7" target="_blank" rel="noopener">Libro impreso en Amazon</a>
-          <a class="btn ghost" href="https://payhip.com/b/YCxOi" target="_blank" rel="noopener">Versión digital PDF · 5 USD</a>
-        </div>
-        <div class="facts">
-          <span><b>Edad:</b> 4 a 7 años</span>
-          <span><b>28 páginas</b> con actividades</span>
-        </div>
+      <div class="estante n2">
+        <article class="lib">
+          <div class="tapa"><img src="/img/portada.jpg" alt="Portada de El puente de la amistad, de Lorianne Guic" loading="lazy"></div>
+          <p class="kicker">Los amigos del bosque</p>
+          <h3>El puente de la amistad</h3>
+          <p>Nina está atrapada al otro lado del río y sus amigos se unen para traerla de vuelta.</p>
+          <a class="btn ghost" href="https://www.amazon.com/dp/B0HRYHWPF7" target="_blank" rel="noopener">Ver en Amazon</a>
+        </article>
+        <article class="lib">
+          <div class="tapa"><img src="/img/artista-misterioso.jpg" alt="Portada de El artista misterioso del bosque, de Lorianne Guic" loading="lazy"></div>
+          <p class="kicker">Los amigos del bosque</p>
+          <h3>El artista misterioso del bosque</h3>
+          <p>Alguien está llenando el bosque de dibujos y nadie sabe quién es. ¿Podrás descubrirlo?</p>
+          <a class="btn ghost" href="https://www.amazon.com/dp/B0HTMKF1YD" target="_blank" rel="noopener">Ver en Amazon</a>
+        </article>
       </div>
     </div>
   </section>
-<!-- PERSONAJES -->
+
   <section id="personajes">
     <div class="wrap">
       <div class="head">
@@ -416,112 +465,40 @@
         <p>En el bosque vive un grupo de amigos muy distintos. Juntos descubren que cada uno tiene algo especial para aportar.</p>
       </div>
       <div class="friends">
-        <div class="friend"><img src="img/lila.jpg" alt="Lila, la ardilla"><h3>Lila</h3><p>la ardilla curiosa</p></div>
-        <div class="friend"><img src="img/tito.jpg" alt="Tito, el conejo"><h3>Tito</h3><p>el conejo veloz</p></div>
-        <div class="friend"><img src="img/pua.jpg" alt="Púa, el erizo"><h3>Púa</h3><p>el erizo tímido</p></div>
-        <div class="friend"><img src="img/bruno.jpg" alt="Bruno, el osito"><h3>Bruno</h3><p>el osito cariñoso</p></div>
-        <div class="friend"><img src="img/suli.jpg" alt="Suli, la tortuga"><h3>Suli</h3><p>la tortuga paciente</p></div>
-        <div class="friend"><img src="img/nina.jpg" alt="Nina, la cervatilla"><h3>Nina</h3><p>la cervatilla alegre</p></div>
-        <div class="friend"><img src="img/beto.jpg" alt="Beto, el castor"><h3>Beto</h3><p>el castor constructor</p></div>
+        <div class="friend"><img src="/img/lila.jpg" alt="Lila, la ardilla"><h3>Lila</h3><p>la ardilla curiosa</p></div>
+        <div class="friend"><img src="/img/tito.jpg" alt="Tito, el conejo"><h3>Tito</h3><p>el conejo veloz</p></div>
+        <div class="friend"><img src="/img/pua.jpg" alt="Púa, el erizo"><h3>Púa</h3><p>el erizo tímido</p></div>
+        <div class="friend"><img src="/img/bruno.jpg" alt="Bruno, el osito"><h3>Bruno</h3><p>el osito cariñoso</p></div>
+        <div class="friend"><img src="/img/suli.jpg" alt="Suli, la tortuga"><h3>Suli</h3><p>la tortuga paciente</p></div>
+        <div class="friend"><img src="/img/nina.jpg" alt="Nina, la cervatilla"><h3>Nina</h3><p>la cervatilla alegre</p></div>
+        <div class="friend"><img src="/img/beto.jpg" alt="Beto, el castor"><h3>Beto</h3><p>el castor constructor</p></div>
       </div>
     </div>
   </section>
 
-  <!-- EL LIBRO -->
-  <section id="libro" class="book">
-    <div class="wrap">
-      <img src="img/arbol.jpg" alt="Los amigos del bosque juntos bajo un árbol">
-      <div class="story">
-        <div class="kicker">El libro</div>
-        <h2 style="font-size:clamp(30px,4vw,40px);color:var(--brown);margin-bottom:16px">¿Podrán cinco pequeños amigos lograr lo que parece imposible?</h2>
-        <p>Mientras preparan la Fiesta de las Luciérnagas, un fuerte estruendo sacude el bosque. ¡El viejo puente se ha derrumbado! Nina, la pequeña cervatilla, ha quedado sola al otro lado del río.</p>
-        <p>Lila, Tito, Púa, Bruno y Suli corren a ayudarla… y descubren que no importa ser grande, pequeño, rápido o lento: todos tenemos algo valioso que aportar.</p>
-        <ul class="incl">
-          <li>Una presentación de los entrañables personajes del bosque</li>
-          <li>Ilustraciones a todo color en cada página</li>
-          <li>Una historia breve, ideal para leer antes de dormir</li>
-          <li>Actividades al final para repasar la historia y conversar en familia</li>
-        </ul>
-        <div class="btns">
-          <a class="btn primary" href="https://www.amazon.com/dp/B0HRYHWPF7" target="_blank" rel="noopener">Libro impreso en Amazon</a>
-          <a class="btn ghost" href="https://payhip.com/b/YCxOi" target="_blank" rel="noopener">Versión digital PDF · 5 USD</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- POR DENTRO -->
-  <section id="por-dentro">
+  <section id="libros" class="libros ">
     <div class="wrap">
       <div class="head">
-        <div class="kicker">Mira por dentro</div>
-        <h2>Páginas llenas de color</h2>
-        <p>Toca una página para verla en grande.</p>
+        <h2 class="tit">Libros para aprender croata</h2>
+        <p>De Lorianne Guić, para grandes y chicos.</p>
       </div>
-      <div class="pages">
-        <button data-src="img/pag8.jpg" aria-label="Ver página: ¡PUM! ¡CRAAAC! ¡PLOF!"><img src="img/pag8.jpg" alt="Página del libro: Bruno se asusta y mete el hocico en la miel"></button>
-        <button data-src="img/pag9.jpg" aria-label="Ver página: el puente roto"><img src="img/pag9.jpg" alt="Página del libro: el puente roto y Nina al otro lado del río"></button>
-        
-        <button data-src="img/pag19.jpg" aria-label="Ver página: la fiesta de las luciérnagas"><img src="img/pag19.jpg" alt="Página del libro: la fiesta de las luciérnagas de noche"></button>
-        <button data-src="img/pag22.jpg" aria-label="Ver página: comer juntos"><img src="img/pag22.jpg" alt="Página del libro: los amigos comen pastel de moras"></button>
-      </div>
-    </div>
-  </section>
-
-<!-- LIBROS -->
-  <section id="libros" class="libros">
-    <div class="wrap">
-      <div class="head">
-        <h2>Los libros de Lorianne Guić</h2>
-        <p>Cuentos para leer en familia y libros para aprender croata.</p>
-      </div>
-      <div class="estante cuatro">
+      <div class="estante n3">
         <article class="lib">
-          <div class="tapa"><img src="img/rubia-portada.jpg" alt="Portada de Rubia y el portal de los dinosaurios, de Lorianne Guic" loading="lazy"></div>
-          <p class="kicker">Las aventuras de Rubia · Libro 1</p>
-          <h3>Rubia y el portal de los dinosaurios</h3>
-          <p>Una gatita curiosa cruza un portal secreto y llega a un mundo de volcanes y dinosaurios.</p>
-          <a class="btn ghost" href="https://www.amazon.com/dp/B0HS71RVBG" target="_blank" rel="noopener">Ver en Amazon</a>
-        </article>
-        <article class="lib">
-          <div class="tapa"><img src="img/rubia-estrellas.jpg" alt="Portada de Rubia y el viaje a las estrellas, de Lorianne Guic" loading="lazy"></div>
-          <p class="kicker">Las aventuras de Rubia · Libro 2</p>
-          <h3>Rubia y el viaje a las estrellas</h3>
-          <p>Rubia conoce a la estrellita Lumi y juntas recorren la Luna, el Sol y Saturno.</p>
-          <a class="btn ghost" href="https://www.amazon.com/dp/B0HSSM1BL4" target="_blank" rel="noopener">Ver en Amazon</a>
-        </article>
-        <article class="lib">
-          <div class="tapa"><img src="img/rubia-monito.jpg" alt="Portada de La gatita Rubia y el monito perdido, de Lorianne Guic" loading="lazy"></div>
-          <p class="kicker">Las aventuras de Rubia</p>
-          <h3>La gatita Rubia y el monito perdido</h3>
-          <p>Una divertida aventura en la selva amazónica, donde Rubia conoce a un monito perdido.</p>
-          <a class="btn ghost" href="https://www.amazon.com/dp/B0HVW9YN9V" target="_blank" rel="noopener">Ver en Amazon</a>
-        </article>
-        <article class="lib">
-          <div class="tapa"><img src="img/portada.jpg" alt="Portada de El puente de la amistad, de Lorianne Guic" loading="lazy"></div>
-          <p class="kicker">Los amigos del bosque</p>
-          <h3>El puente de la amistad</h3>
-          <p>Nina está atrapada al otro lado del río y sus amigos se unen para traerla de vuelta.</p>
-          <a class="btn ghost" href="https://www.amazon.com/dp/B0HRYHWPF7" target="_blank" rel="noopener">Ver en Amazon</a>
-        </article>
-      </div>
-      <div class="estante croata">
-        <article class="lib">
-          <div class="tapa"><img src="img/libro-aprende-croata.jpg" alt="Portada de Aprende Croata fácil, Capítulo 1, de Lorianne Guic" loading="lazy"></div>
+          <div class="tapa"><img src="/img/libro-aprende-croata.jpg" alt="Portada de Aprende Croata fácil, Capítulo 1, de Lorianne Guic" loading="lazy"></div>
           <p class="kicker">Para aprender croata</p>
           <h3>Aprende Croata fácil</h3>
           <p>Capítulo 1. Croata desde cero, explicado en español.</p>
           <a class="btn ghost" href="https://www.amazon.com/dp/B0HR656DRZ" target="_blank" rel="noopener">Ver en Amazon</a>
         </article>
         <article class="lib">
-          <div class="tapa"><img src="img/libro-learn-croatian.jpg" alt="Portada de Learn Croatian for Beginners, Book 1, de Lorianne Guic" loading="lazy"></div>
+          <div class="tapa"><img src="/img/libro-learn-croatian.jpg" alt="Portada de Learn Croatian for Beginners, Book 1, de Lorianne Guic" loading="lazy"></div>
           <p class="kicker">Para aprender croata</p>
           <h3>Learn Croatian for Beginners</h3>
           <p>Book 1. Croata desde cero, explicado en inglés.</p>
           <a class="btn ghost" href="https://www.amazon.com/dp/B0HTM5GQS5" target="_blank" rel="noopener">Ver en Amazon</a>
         </article>
         <article class="lib">
-          <div class="tapa"><img src="img/libro-diccionario.jpg" alt="Portada del Diccionario croata-español de Lorianne Guic" loading="lazy"></div>
+          <div class="tapa"><img src="/img/libro-diccionario.jpg" alt="Portada del Diccionario croata-español de Lorianne Guic" loading="lazy"></div>
           <p class="kicker">Para aprender croata</p>
           <h3>Diccionario croata-español</h3>
           <p>2.000 palabras con audio, en formato digital.</p>
@@ -540,10 +517,9 @@
     </div>
   </section>
 
-<!-- AUTORA -->
   <section id="autora" class="author">
     <div class="wrap">
-      <img class="foto" src="img/lorianne-guic.jpg" alt="Lorianne Guic, escritora de cuentos infantiles y creadora de Cuentos a la orden" width="1000" height="1000" loading="lazy">
+      <img class="foto" src="/img/lorianne-guic.jpg" alt="Lorianne Guic, escritora de cuentos infantiles y creadora de Cuentos a la orden" width="1000" height="1000" loading="lazy">
       <div class="kicker">Sobre la autora</div>
       <h2 style="font-size:clamp(30px,4vw,42px);color:var(--brown);margin-bottom:4px">Lorianne Guić</h2>
       <p class="role">Escritora de cuentos infantiles y autora de podcast</p>
@@ -556,7 +532,7 @@
         <p>Cuentos cortos de Lorianne Guic para escuchar en familia, en Spotify y Amazon Music.</p>
       </div>
       <p>¿Quieres conocer sus libros y su podcast de croata? <a href="https://croacialovers.com/lorianne-guic/" style="color:var(--orange);font-weight:700">Visita la página de Lorianne Guic</a></p>
-      <img class="pano" src="img/panoramica.jpg" alt="Los amigos del bosque abrazados">
+      <img class="pano" src="/img/panoramica.jpg" alt="Los amigos del bosque abrazados">
     </div>
   </section>
 </main>

@@ -8,4 +8,12 @@
     <image:image><image:loc>https://cuentosalaorden.com/img/panoramica.jpg</image:loc></image:image>
     <image:image><image:loc>https://cuentosalaorden.com/img/lorianne-guic.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://cuentosalaorden.com/rubia/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://cuentosalaorden.com/los-amigos-del-bosque/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
 </urlset>
