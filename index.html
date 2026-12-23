@@ -56,7 +56,10 @@
    "@type": "Person",
    "@id": "https://cuentosalaorden.com/#autora",
    "name": "Lorianne Guić",
-   "alternateName": ["Lorianne Guic", "Lory Guic"],
+   "alternateName": [
+    "Lorianne Guic",
+    "Lory Guic"
+   ],
    "jobTitle": "Escritora de cuentos infantiles",
    "image": "https://cuentosalaorden.com/img/lorianne-guic.jpg",
    "url": "https://cuentosalaorden.com/#autora",
@@ -105,6 +108,54 @@
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition"
    }
+  },
+  {
+   "@type": "Book",
+   "name": "Rubia y el portal de los dinosaurios",
+   "author": {
+    "@id": "https://cuentosalaorden.com/#autora"
+   },
+   "inLanguage": "es",
+   "image": "https://cuentosalaorden.com/img/rubia-portada.jpg"
+  },
+  {
+   "@type": "Book",
+   "name": "Rubia y el viaje a las estrellas",
+   "author": {
+    "@id": "https://cuentosalaorden.com/#autora"
+   },
+   "inLanguage": "es",
+   "image": "https://cuentosalaorden.com/img/viaje-saturno.jpg"
+  },
+  {
+   "@type": "Book",
+   "name": "Aprende Croata fácil: Capítulo 1",
+   "author": {
+    "@id": "https://cuentosalaorden.com/#autora"
+   },
+   "inLanguage": "es",
+   "image": "https://cuentosalaorden.com/img/libro-aprende-croata.jpg",
+   "sameAs": "https://www.amazon.com/dp/B0HR656DRZ"
+  },
+  {
+   "@type": "Book",
+   "name": "Learn Croatian for Beginners: Book 1",
+   "author": {
+    "@id": "https://cuentosalaorden.com/#autora"
+   },
+   "inLanguage": "en",
+   "image": "https://cuentosalaorden.com/img/libro-learn-croatian.jpg",
+   "sameAs": "https://www.amazon.com/dp/B0HTM5GQS5"
+  },
+  {
+   "@type": "Book",
+   "name": "Diccionario croata-español",
+   "author": {
+    "@id": "https://cuentosalaorden.com/#autora"
+   },
+   "inLanguage": "es",
+   "image": "https://cuentosalaorden.com/img/libro-diccionario.jpg",
+   "sameAs": "https://payhip.com/b/fzVgp"
   }
  ]
 }
@@ -203,6 +254,22 @@
   .places span{background:var(--sky);border-radius:99px;padding:5px 14px;font-size:15px}
   @media (max-width:860px){ .soon .card{grid-template-columns:1fr} .soon .card .txt{padding:30px} }
 
+  /* libros */
+  .libros{background:var(--paper)}
+  .estante{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 34px}
+  .lib{display:flex;flex-direction:column;align-items:flex-start}
+  .lib .tapa{width:100%;height:300px;display:flex;align-items:flex-end;margin-bottom:18px}
+  .lib .tapa img{max-height:300px;width:auto;max-width:100%;border-radius:8px;box-shadow:0 18px 30px -18px rgba(74,50,34,.55)}
+  .lib .kicker{letter-spacing:0;text-transform:none;margin:0 0 4px}
+  .lib h3{font-size:24px;color:var(--brown)}
+  .lib p{margin:8px 0 14px}
+  .lib .btn{margin-top:auto;font-size:16px;padding:10px 20px}
+  .croata-ninos{margin-top:52px;background:var(--orange-2);border-radius:var(--r);padding:28px 30px}
+  .croata-ninos h3{font-size:26px;color:var(--brown)} .croata-ninos p{margin:6px 0 10px}
+  .croata-ninos ul{margin:0;padding-left:22px} .croata-ninos a{color:#a8480f;font-weight:700}
+  @media (max-width:860px){ .estante{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px} }
+  @media (max-width:560px){ .estante{grid-template-columns:minmax(0,1fr)} .lib .tapa{height:auto} }
+
   /* autora */
   .author .wrap{max-width:820px;text-align:center}
   .author .bio{font-size:20px}
@@ -244,6 +311,7 @@
       <a href="#bosque">Los amigos del bosque</a>
       <a href="#personajes">Personajes</a>
       <a href="#por-dentro">Por dentro</a>
+      <a href="#libros">Libros</a>
       <a href="#autora">La autora</a>
       <a href="https://www.instagram.com/cuentosalaorden/" target="_blank" rel="noopener" style="color:var(--berry)">Instagram</a>
     </nav>
@@ -328,6 +396,66 @@
         
         <button data-src="img/pag19.jpg" aria-label="Ver página: la fiesta de las luciérnagas"><img src="img/pag19.jpg" alt="Página del libro: la fiesta de las luciérnagas de noche"></button>
         <button data-src="img/pag22.jpg" aria-label="Ver página: comer juntos"><img src="img/pag22.jpg" alt="Página del libro: los amigos comen pastel de moras"></button>
+      </div>
+    </div>
+  </section>
+
+<!-- LIBROS -->
+  <section id="libros" class="libros">
+    <div class="wrap">
+      <div class="head">
+        <h2>Los libros de Lorianne Guić</h2>
+        <p>Cuentos para leer en familia y libros para aprender croata.</p>
+      </div>
+      <div class="estante">
+        <article class="lib">
+          <div class="tapa"><img src="img/portada.jpg" alt="Portada de El puente de la amistad, de Lorianne Guic" loading="lazy"></div>
+          <p class="kicker">Los amigos del bosque</p>
+          <h3>El puente de la amistad</h3>
+          <p>Nina está atrapada al otro lado del río y sus amigos se unen para traerla de vuelta.</p>
+          <a class="btn ghost" href="https://payhip.com/b/YCxOi" target="_blank" rel="noopener">Ver el libro</a>
+        </article>
+        <article class="lib">
+          <div class="tapa"><img src="img/rubia-portada.jpg" alt="Portada de Rubia y el portal de los dinosaurios, de Lorianne Guic" loading="lazy"></div>
+          <p class="kicker">Las aventuras de Rubia · Libro 1</p>
+          <h3>Rubia y el portal de los dinosaurios</h3>
+          <p>Una gatita curiosa cruza un portal secreto y llega a un mundo de volcanes y dinosaurios.</p>
+        </article>
+        <article class="lib">
+          <div class="tapa"><img src="img/viaje-saturno.jpg" alt="Rubia y Lumi en los anillos de Saturno, del libro Rubia y el viaje a las estrellas" loading="lazy"></div>
+          <p class="kicker">Las aventuras de Rubia · Libro 2</p>
+          <h3>Rubia y el viaje a las estrellas</h3>
+          <p>Rubia conoce a la estrellita Lumi y juntas recorren la Luna, el Sol y Saturno.</p>
+        </article>
+        <article class="lib">
+          <div class="tapa"><img src="img/libro-aprende-croata.jpg" alt="Portada de Aprende Croata fácil, Capítulo 1, de Lorianne Guic" loading="lazy"></div>
+          <p class="kicker">Para aprender croata</p>
+          <h3>Aprende Croata fácil</h3>
+          <p>Capítulo 1. Croata desde cero, explicado en español.</p>
+          <a class="btn ghost" href="https://www.amazon.com/dp/B0HR656DRZ" target="_blank" rel="noopener">Ver en Amazon</a>
+        </article>
+        <article class="lib">
+          <div class="tapa"><img src="img/libro-learn-croatian.jpg" alt="Portada de Learn Croatian for Beginners, Book 1, de Lorianne Guic" loading="lazy"></div>
+          <p class="kicker">Para aprender croata</p>
+          <h3>Learn Croatian for Beginners</h3>
+          <p>Book 1. Croata desde cero, explicado en inglés.</p>
+          <a class="btn ghost" href="https://www.amazon.com/dp/B0HTM5GQS5" target="_blank" rel="noopener">Ver en Amazon</a>
+        </article>
+        <article class="lib">
+          <div class="tapa"><img src="img/libro-diccionario.jpg" alt="Portada del Diccionario croata-español de Lorianne Guic" loading="lazy"></div>
+          <p class="kicker">Para aprender croata</p>
+          <h3>Diccionario croata-español</h3>
+          <p>2.000 palabras con audio, en formato digital.</p>
+          <a class="btn ghost" href="https://payhip.com/b/fzVgp" target="_blank" rel="noopener">Ver el diccionario</a>
+        </article>
+      </div>
+      <div class="croata-ninos">
+        <h3>Croata para niños, con Rubia</h3>
+        <p>Libros digitales con 12 palabras, audio y cuaderno de actividades.</p>
+        <ul>
+          <li>Animales: <a href="https://payhip.com/b/n4NZg" target="_blank" rel="noopener">en español</a> · <a href="https://payhip.com/b/d1jph" target="_blank" rel="noopener">en inglés</a></li>
+          <li>Halloween: <a href="https://payhip.com/b/mQasW" target="_blank" rel="noopener">en español</a> · <a href="https://payhip.com/b/qMg4D" target="_blank" rel="noopener">en inglés</a></li>
+        </ul>
       </div>
     </div>
   </section>
